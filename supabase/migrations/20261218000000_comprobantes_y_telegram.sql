@@ -63,3 +63,14 @@ returns table (id uuid, clave_publica bytea) language sql stable security define
 $$;
 revoke all on function public.claves_publicas_hogar() from public, anon;
 grant execute on function public.claves_publicas_hogar() to authenticated;
+
+-- Borradores del bot: el gasto nace individual (privado) hasta que su dueño dice "Hogar".
+-- Mientras tanto el bot guarda acá los datos en claro para poder pasarlo a familiar; se borran al resolverse.
+create table public.pendientes_telegram (
+  gasto_id uuid primary key references public.gastos(id),
+  perfil_id uuid not null references public.perfiles(id) on delete cascade,
+  datos jsonb not null,
+  creado_en timestamptz not null default now()
+);
+alter table public.pendientes_telegram enable row level security;
+-- Sin políticas: solo el bot (service role).
