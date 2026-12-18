@@ -1,30 +1,25 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
 
-const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
+const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
 export function Tarjeta({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cx("bg-white rounded-xl border border-slate-200 shadow-sm p-6", className)}>
-      {children}
-    </div>
-  );
+  return <section className={cx("card", className)}>{children}</section>;
 }
 
 export function Campo({
   etiqueta,
   ayuda,
   className,
+  id,
   ...props
 }: InputHTMLAttributes<HTMLInputElement> & { etiqueta: string; ayuda?: string }) {
+  const idReal = id ?? `c-${etiqueta.replace(/\W+/g, "-").toLowerCase()}`;
   return (
-    <label className={cx("block", className)}>
-      <span className="block text-sm font-medium text-slate-700 mb-1">{etiqueta}</span>
-      <input
-        {...props}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-      {ayuda && <span className="block text-xs text-slate-500 mt-1">{ayuda}</span>}
-    </label>
+    <div className={cx("field", className)}>
+      <label htmlFor={idReal}>{etiqueta}</label>
+      <input id={idReal} {...props} className="inp" />
+      {ayuda && <span className="muted text-xs">{ayuda}</span>}
+    </div>
   );
 }
 
@@ -32,18 +27,45 @@ export function Selector({
   etiqueta,
   children,
   className,
+  id,
   ...props
 }: SelectHTMLAttributes<HTMLSelectElement> & { etiqueta: string }) {
+  const idReal = id ?? `s-${etiqueta.replace(/\W+/g, "-").toLowerCase()}`;
   return (
-    <label className={cx("block", className)}>
-      <span className="block text-sm font-medium text-slate-700 mb-1">{etiqueta}</span>
-      <select
-        {...props}
-        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
+    <div className={cx("field", className)}>
+      <label htmlFor={idReal}>{etiqueta}</label>
+      <select id={idReal} {...props} className="inp">
         {children}
       </select>
-    </label>
+    </div>
+  );
+}
+
+export function Segmentado<T extends string>({
+  etiqueta,
+  valor,
+  opciones,
+  onCambio,
+  ayuda,
+}: {
+  etiqueta: string;
+  valor: T;
+  opciones: [T, string][];
+  onCambio: (v: T) => void;
+  ayuda?: string;
+}) {
+  return (
+    <div className="field">
+      <span className="fl">{etiqueta}</span>
+      <div className="seg" role="group" aria-label={etiqueta}>
+        {opciones.map(([v, t]) => (
+          <button key={v} type="button" className={v === valor ? "on" : ""} onClick={() => onCambio(v)}>
+            {t}
+          </button>
+        ))}
+      </div>
+      {ayuda && <span className="muted text-xs">{ayuda}</span>}
+    </div>
   );
 }
 
@@ -52,18 +74,7 @@ export function Boton({
   className,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variante?: "primario" | "secundario" }) {
-  return (
-    <button
-      {...props}
-      className={cx(
-        "rounded-lg px-4 py-2 text-sm font-medium disabled:opacity-50 transition-colors",
-        variante === "primario"
-          ? "bg-slate-900 text-white hover:bg-slate-700"
-          : "border border-slate-300 text-slate-700 hover:bg-slate-50",
-        className,
-      )}
-    />
-  );
+  return <button {...props} className={cx("btn", variante === "primario" ? "btn-p" : "btn-s", className)} />;
 }
 
 export function Aviso({
@@ -76,14 +87,28 @@ export function Aviso({
   className?: string;
 }) {
   return (
-    <p
-      className={cx(
-        "text-sm rounded-lg px-3 py-2",
-        tipo === "error" ? "bg-rose-50 text-rose-700" : "bg-slate-100 text-slate-700",
-        className,
-      )}
-    >
+    <div role={tipo === "error" ? "alert" : undefined} className={cx(tipo === "error" ? "aviso-error" : "aviso", className)}>
       {children}
-    </p>
+    </div>
+  );
+}
+
+export function Cabecera({
+  etiqueta,
+  titulo,
+  children,
+}: {
+  etiqueta?: ReactNode;
+  titulo: string;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        {etiqueta && <div className="lbl">{etiqueta}</div>}
+        <h1 className="titulo">{titulo}</h1>
+      </div>
+      {children && <div className="flex flex-wrap gap-2.5">{children}</div>}
+    </header>
   );
 }

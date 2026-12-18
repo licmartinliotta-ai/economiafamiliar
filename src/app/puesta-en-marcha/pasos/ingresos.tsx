@@ -66,18 +66,18 @@ export function PasoIngresos({
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-600">
+      <p className="text-sm muted">
         Cada uno carga sus ingresos fijos, en neto (lo que llega a la cuenta). Los montos los ven los dos: sirven
         para calcular el disponible personal de cada uno. Los ingresos variables se cargan cuando llegan.
       </p>
       {ingresos.length > 0 && (
-        <ul className="divide-y divide-slate-100 text-sm">
+        <ul className="text-sm mb-2">
           {ingresos.map((i) => (
-            <li key={i.id} className="py-2 flex justify-between">
+            <li key={i.id} className="ln">
               <span>
                 <strong>{i.concepto}</strong>{" "}
-                <span className="text-slate-500">· {i.persona_id ? nombres[i.persona_id] : "Común"}</span>
-                {i.dia_estimado && <span className="text-slate-500"> · día {i.dia_estimado}</span>}
+                <span className="muted">· {i.persona_id ? nombres[i.persona_id] : "Común"}</span>
+                {i.dia_estimado && <span className="muted"> · día {i.dia_estimado}</span>}
               </span>
               <span>{dinero(i.importe_estimado, i.moneda)}</span>
             </li>

@@ -1,5 +1,69 @@
 @import "tailwindcss";
 
+/* Sistema visual de la maqueta "Finanzas en Pareja". */
+:root {
+  --fondo: #f5f5f7;
+  --texto: #1d1d1f;
+  --tenue: #6e6e73;
+  --azul: #0a66d8;
+  --azul-oscuro: #084fa8;
+  --linea: #f0f0f3;
+}
+
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--azul); text-decoration: none; }
+a:hover { color: var(--azul-oscuro); }
+
+@layer components {
+  .card { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); min-width: 0; }
+  .lbl { font-size: 12px; font-weight: 600; color: var(--tenue); letter-spacing: .03em; text-transform: uppercase; }
+  .muted { color: var(--tenue); }
+  .titulo { margin: 6px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+  .big { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn-p, .btn-p:hover { background: var(--azul); color: #fff; }
+  .btn-s, .btn-s:hover { background: #e8e8ed; color: var(--texto); }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .c-blue { background: #e8f0fc; color: #0a55b5; }
+  .c-orange { background: #fcefe5; color: #9a4508; }
+  .c-green { background: #e6f4ea; color: #1a6b35; }
+  .c-gray { background: #ededf0; color: #4a4a4f; }
+  .c-violet { background: #efe9fb; color: #5b3aa8; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field > label, .field > .fl { font-size: 12px; font-weight: 600; color: var(--tenue); }
+  .inp { min-height: 44px; border: 1px solid #d9d9de; border-radius: 10px; padding: 0 12px; font-weight: 500; font-size: 14px; color: var(--texto); background: #fff; width: 100%; }
+  .inp:focus { outline: 2px solid var(--azul); outline-offset: -1px; }
+
+  .seg { display: flex; background: #ededf0; border-radius: 10px; padding: 3px; gap: 2px; }
+  .seg button { flex: 1; min-height: 38px; border: 0; border-radius: 8px; background: transparent; font-weight: 500; font-size: 13px; color: #4a4a4f; cursor: pointer; }
+  .seg button.on { background: #fff; color: var(--texto); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+  .item { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid transparent; border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.05); cursor: pointer; }
+  .item.sel { border-color: var(--azul); }
+  .ln { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linea); font-size: 14px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; flex: none; }
+  .track { height: 8px; border-radius: 99px; background: #ededf0; overflow: hidden; }
+
+  .nav { display: flex; align-items: center; gap: 10px; padding: 0 12px; min-height: 40px; border-radius: 10px; color: var(--texto); font-size: 14px; font-weight: 500; }
+  .nav:hover { background: #ebebef; color: var(--texto); }
+  .nav.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); color: var(--azul); }
+
+  .ps { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; border: 0; border-radius: 14px; background: transparent; text-align: left; cursor: pointer; }
+  .ps.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .ps:disabled { cursor: default; opacity: .55; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
+
+  .aviso { border-radius: 18px; padding: 16px 20px; background: #e8f0fc; color: #0a3f86; font-size: 14px; }
+  .aviso-error { border-radius: 12px; padding: 10px 14px; background: #fdecec; color: #9b1c1c; font-size: 14px; }
 }

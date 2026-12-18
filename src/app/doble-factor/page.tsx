@@ -67,22 +67,22 @@ export default function DobleFactorPage() {
     <main className="min-h-screen flex items-center justify-center p-4">
       <Tarjeta className="w-full max-w-sm">
         <h1 className="text-xl font-semibold mb-1">Doble factor</h1>
-        {estado.paso === "cargando" && !error && <p className="text-sm text-slate-500">Cargando…</p>}
+        {estado.paso === "cargando" && !error && <p className="text-sm muted">Cargando…</p>}
         {estado.paso === "alta" && (
           <div className="space-y-3 mb-4">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm muted">
               Escaneá el código con tu app de autenticación (Google Authenticator, 1Password, Authy…)
               y escribí el código de 6 dígitos.
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={estado.qr} alt="Código QR del doble factor" className="mx-auto w-44 h-44" />
-            <p className="text-xs text-slate-500 break-all">
+            <p className="text-xs muted break-all">
               Si no podés escanearlo, cargá esta clave a mano: <code>{estado.secreto}</code>
             </p>
           </div>
         )}
         {estado.paso === "validar" && (
-          <p className="text-sm text-slate-600 mb-4">Escribí el código de tu app de autenticación.</p>
+          <p className="text-sm muted mb-4">Escribí el código de tu app de autenticación.</p>
         )}
         {estado.paso !== "cargando" && (
           <form onSubmit={verificar} className="space-y-4">
@@ -103,7 +103,7 @@ export default function DobleFactorPage() {
         )}
         {error && <Aviso tipo="error" className="mt-4">{error}</Aviso>}
         <form action="/auth/salir" method="post" className="mt-4">
-          <button className="text-sm text-slate-500 hover:text-slate-800">Salir</button>
+          <button className="text-sm muted ">Salir</button>
         </form>
       </Tarjeta>
     </main>

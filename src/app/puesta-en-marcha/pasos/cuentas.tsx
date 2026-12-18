@@ -89,16 +89,16 @@ export function PasoCuentas({
       </Aviso>
 
       {cuentas.length > 0 && (
-        <ul className="divide-y divide-slate-100 text-sm">
+        <ul className="text-sm mb-2">
           {cuentas.map((c) => (
-            <li key={c.id} className="py-2 flex justify-between gap-3">
+            <li key={c.id} className="ln">
               <span>
                 <strong>{c.nombre}</strong>{" "}
-                <span className="text-slate-500">
+                <span className="muted">
                   · {TIPOS[c.tipo] ?? c.tipo} · {c.titularidad === "comun" ? "Común" : nombres[c.titular_id!] ?? "Individual"}
                 </span>
               </span>
-              <span className="text-slate-600 whitespace-nowrap">
+              <span className="muted whitespace-nowrap">
                 {c.saldo_inicial != null ? dinero(c.saldo_inicial, c.moneda) : c.saldo_inicial_cif ? "Saldo privado" : c.moneda}
               </span>
             </li>

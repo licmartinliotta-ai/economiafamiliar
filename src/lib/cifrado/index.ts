@@ -105,3 +105,15 @@ export async function descifrar<T = unknown>(clavePublica: string, privada: stri
   );
   return JSON.parse(s.to_string(abierto)) as T;
 }
+
+/** Cifra un archivo (comprobante) para su dueño. */
+export async function cifrarArchivoPara(clavePublica: string, datos: Uint8Array) {
+  const s = await listo();
+  return s.crypto_box_seal(datos, deBytea(clavePublica));
+}
+
+/** Descifra un archivo propio. */
+export async function descifrarArchivo(clavePublica: string, privada: string, datos: Uint8Array) {
+  const s = await listo();
+  return s.crypto_box_seal_open(datos, deBytea(clavePublica), s.from_base64(privada, B64()));
+}

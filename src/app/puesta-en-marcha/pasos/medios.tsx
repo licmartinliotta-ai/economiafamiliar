@@ -71,17 +71,17 @@ export function PasoMedios({
   return (
     <div className="space-y-4">
       {medios.length > 0 && (
-        <ul className="divide-y divide-slate-100 text-sm">
+        <ul className="text-sm mb-2">
           {medios.map((m) => (
-            <li key={m.id} className="py-2 flex justify-between">
+            <li key={m.id} className="ln">
               <span>
                 <strong>{m.alias}</strong>{" "}
-                <span className="text-slate-500">
+                <span className="muted">
                   · {TIPOS[m.tipo] ?? m.tipo}
                   {m.ultimos4 && ` ·••• ${m.ultimos4}`}
                 </span>
               </span>
-              <span className="text-slate-500">{m.compartido ? "Compartido" : nombres[m.titular_id!] ?? ""}</span>
+              <span className="muted">{m.compartido ? "Compartido" : nombres[m.titular_id!] ?? ""}</span>
             </li>
           ))}
         </ul>

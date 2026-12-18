@@ -41,7 +41,7 @@ export function PasoHogar({
           </Aviso>
         )}
         {miembros.length === 2 && (
-          <p className="text-slate-600">
+          <p className="muted">
             Arrancan con el modelo de <strong>economía abierta</strong>: primero se cubre lo común y lo que
             queda es el disponible para lo personal. Pueden cambiarlo más adelante de común acuerdo.
           </p>

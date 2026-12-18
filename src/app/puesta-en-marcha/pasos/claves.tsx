@@ -67,7 +67,7 @@ export function PasoClaves({ usuarioId, perfil }: { usuarioId: string; perfil: P
   if (!tieneClaves) {
     return (
       <form onSubmit={crear} className="space-y-4">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm muted">
           El detalle de tus gastos individuales (comercio, motivo, categoría y comprobante) se cifra con una
           clave que solo vos tenés. Los montos siguen visibles para los dos, pero el detalle solo se puede
           leer en tus dispositivos.
@@ -88,7 +88,7 @@ export function PasoClaves({ usuarioId, perfil }: { usuarioId: string; perfil: P
   if (!enDispositivo) {
     return (
       <form onSubmit={desbloquear} className="space-y-4">
-        <p className="text-sm text-slate-600">
+        <p className="text-sm muted">
           Tus claves ya existen. Para leer tu detalle cifrado en este dispositivo, escribí tu frase de resguardo.
         </p>
         <Campo etiqueta="Frase de resguardo" type="password" autoComplete="current-password" value={frase} onChange={(e) => setFrase(e.target.value)} required />
@@ -100,7 +100,7 @@ export function PasoClaves({ usuarioId, perfil }: { usuarioId: string; perfil: P
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-slate-600">Tus claves están activas en este dispositivo.</p>
+      <p className="text-sm muted">Tus claves están activas en este dispositivo.</p>
       <Boton
         variante="secundario"
         onClick={() => {

@@ -55,7 +55,7 @@ export default function IngresarPage() {
     <main className="min-h-screen flex items-center justify-center p-4">
       <Tarjeta className="w-full max-w-sm">
         <h1 className="text-xl font-semibold mb-1">Finanzas en Pareja</h1>
-        <p className="text-sm text-slate-500 mb-6">
+        <p className="text-sm muted mb-6">
           {modo === "ingresar" ? "Ingresá con tu cuenta." : "Creá tu cuenta."}
         </p>
         <form onSubmit={enviar} className="space-y-4">
@@ -79,7 +79,7 @@ export default function IngresarPage() {
         </form>
         <button
           type="button"
-          className="mt-4 text-sm text-slate-500 hover:text-slate-800"
+          className="mt-4 text-sm muted "
           onClick={() => setModo(modo === "ingresar" ? "registrarse" : "ingresar")}
         >
           {modo === "ingresar" ? "¿Primera vez? Crear cuenta" : "Ya tengo cuenta"}
