@@ -10,6 +10,17 @@ type Estado =
   | { paso: "alta"; factorId: string; qr: string; secreto: string }
   | { paso: "validar"; factorId: string };
 
+const CLAVE_ALTA = "fp:alta-doble-factor";
+
+function leerAltaGuardada(): { factorId: string; qr: string; secreto: string } | null {
+  try {
+    const v = sessionStorage.getItem(CLAVE_ALTA);
+    return v ? JSON.parse(v) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * El doble factor es obligatorio (D-arquitectura): sin aal2 la base no devuelve datos.
  * Si el usuario no tiene un factor TOTP verificado, se le da de alta; si lo tiene, se valida.
@@ -29,21 +40,29 @@ export default function DobleFactorPage() {
       const verificado = data.totp.find((f) => f.status === "verified");
       if (verificado) return setEstado({ paso: "validar", factorId: verificado.id });
 
-      // Limpia altas a medio hacer antes de crear una nueva.
-      for (const f of data.all.filter((f) => f.status === "unverified")) {
+      // Si ya hay un alta a medio hacer en esta pestaña, se reutiliza el mismo QR:
+      // generar uno nuevo en cada recarga invalida lo que ya se escaneó.
+      const pendientes = data.all.filter((f) => f.status === "unverified");
+      const guardado = leerAltaGuardada();
+      const reutilizable = guardado && pendientes.find((f) => f.id === guardado.factorId);
+      if (guardado && reutilizable) return setEstado({ paso: "alta", ...guardado });
+
+      for (const f of pendientes) {
         await supabase.auth.mfa.unenroll({ factorId: f.id });
       }
       const alta = await supabase.auth.mfa.enroll({
         factorType: "totp",
-        friendlyName: "Autenticador",
+        friendlyName: `Autenticador ${new Date().toISOString().slice(0, 16)}`,
+        issuer: "Finanzas en Pareja",
       });
       if (alta.error) return setError(alta.error.message);
-      setEstado({
-        paso: "alta",
+      const nueva = {
         factorId: alta.data.id,
         qr: alta.data.totp.qr_code,
         secreto: alta.data.totp.secret,
-      });
+      };
+      sessionStorage.setItem(CLAVE_ALTA, JSON.stringify(nueva));
+      setEstado({ paso: "alta", ...nueva });
     })();
   }, []);
 
@@ -58,7 +77,11 @@ export default function DobleFactorPage() {
       code: codigo.trim(),
     });
     setEnviando(false);
-    if (error) return setError("El código no es válido o venció. Probá con el siguiente.");
+    if (error)
+      return setError(
+        "El código no es válido. Usá el de la entrada «Finanzas en Pareja» que escaneaste en esta pantalla y revisá que la hora del celular esté en automático.",
+      );
+    sessionStorage.removeItem(CLAVE_ALTA);
     router.replace("/");
     router.refresh();
   }
@@ -73,6 +96,9 @@ export default function DobleFactorPage() {
             <p className="text-sm muted">
               Escaneá el código con tu app de autenticación (Google Authenticator, 1Password, Authy…)
               y escribí el código de 6 dígitos.
+            </p>
+            <p className="text-xs muted">
+              Si ya habías escaneado un código antes, borrá esa entrada de tu app: ya no sirve.
             </p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={estado.qr} alt="Código QR del doble factor" className="mx-auto w-44 h-44" />
