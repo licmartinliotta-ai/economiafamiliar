@@ -34,15 +34,7 @@ npm run dev
 1. Aplicar `supabase/migrations/20261218000000_comprobantes_y_telegram.sql`.
 2. Vercel: importar el repositorio y cargar `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `NEXT_PUBLIC_TELEGRAM_BOT`.
 3. Supabase Auth: URL del sitio = la de Vercel; redirección `https://<sitio>/auth/confirmar`.
-4. Telegram: crear el bot con @BotFather y cargar los secretos de la función:
-   ```bash
-   supabase secrets set TELEGRAM_BOT_TOKEN=... TELEGRAM_WEBHOOK_SECRET=$(openssl rand -hex 24)
-   supabase functions deploy telegram --no-verify-jwt
-   supabase functions deploy cotizacion-mep
-   curl "https://api.telegram.org/bot<TOKEN>/setWebhook" \
-     -d url=https://keggorihkxojmeklnoyp.supabase.co/functions/v1/telegram \
-     -d secret_token=<TELEGRAM_WEBHOOK_SECRET> -d allowed_updates='["message","callback_query"]'
-   ```
+4. Telegram: crear el bot con @BotFather, cargar el secreto `TELEGRAM_BOT_TOKEN` en Supabase (Edge Functions → Secrets), desplegar `telegram` sin verificación de JWT y abrir `https://keggorihkxojmeklnoyp.supabase.co/functions/v1/telegram?configurar=1` para registrar el webhook. El secreto del webhook se deriva del token.
 5. Programar la cotización con pg_cron (días hábiles, 18:00 de Buenos Aires).
 
 ## Privacidad

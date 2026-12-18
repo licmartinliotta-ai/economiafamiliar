@@ -1,11 +1,17 @@
 // Bot privado de Telegram (D13). Webhook: POST con el header X-Telegram-Bot-Api-Secret-Token.
-// Secretos: TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET. SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY los da la plataforma.
+// Secreto: TELEGRAM_BOT_TOKEN. SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY los da la plataforma.
+// El secreto del webhook se deriva del token, así no hay que cargar otro valor.
+// GET ?configurar=1 registra el webhook en Telegram (idempotente: siempre apunta acá mismo).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import sodium from "npm:libsodium-wrappers-sumo@0.7.15";
 import { interpretarGasto, type Interpretado } from "./interpretar.ts";
 
 const TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
-const SECRETO = Deno.env.get("TELEGRAM_WEBHOOK_SECRET")!;
+const SECRETO = Array.from(
+  new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`webhook:${TOKEN}`))),
+  (b) => b.toString(16).padStart(2, "0"),
+).join("");
+const URL_FUNCION = `${Deno.env.get("SUPABASE_URL")}/functions/v1/telegram`;
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
@@ -229,6 +235,22 @@ const AYUDA = [
 ].join("\n");
 
 Deno.serve(async (req) => {
+  if (req.method === "GET" && new URL(req.url).searchParams.has("configurar")) {
+    const r = await telegram("setWebhook", {
+      url: URL_FUNCION,
+      secret_token: SECRETO,
+      allowed_updates: ["message", "callback_query"],
+      drop_pending_updates: true,
+    });
+    await telegram("setMyCommands", {
+      commands: [
+        { command: "mes", description: "Gastos del mes" },
+        { command: "yo", description: "Lo tuyo este mes" },
+        { command: "ayuda", description: "Cómo cargar gastos" },
+      ],
+    });
+    return new Response(r.ok ? "Webhook configurado." : `Error: ${r.description}`);
+  }
   if (req.method !== "POST" || req.headers.get("x-telegram-bot-api-secret-token") !== SECRETO) {
     return new Response("no", { status: 401 });
   }
