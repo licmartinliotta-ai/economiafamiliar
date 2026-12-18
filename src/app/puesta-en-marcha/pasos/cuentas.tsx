@@ -84,8 +84,8 @@ export function PasoCuentas({
     <div className="space-y-4">
       <Aviso>
         Recomendación: mantengan el <strong>ahorro común</strong> y el <strong>fondo de emergencia</strong> en
-        cuentas propias, separadas de las cuentas personales y de cualquier ahorro individual. Así cada peso tiene
-        un destino claro y nadie usa sin querer un ahorro que no es suyo.
+        cuentas propias, separadas de las cuentas personales del día a día. Así cada peso tiene un destino claro y
+        nadie usa sin querer la plata que ya está apartada para el hogar.
       </Aviso>
 
       {cuentas.length > 0 && (

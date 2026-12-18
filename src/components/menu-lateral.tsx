@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 const I = {
   inicio: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
   bandeja: "M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z",
+  balance: "M12 3v18M5 7h14M3 14l2-7 2 7a2 2 0 0 1-4 0zM17 14l2-7 2 7a2 2 0 0 1-4 0z",
   marcha: "M5 21V4h11l-2 4 2 4H5",
   ajustes: "M4 6h10M4 12h4M12 12h8M4 18h12",
 };
@@ -22,6 +23,7 @@ function Icono({ d }: { d: string }) {
 const SECCIONES: { href: string; texto: string; icono: string }[] = [
   { href: "/", texto: "Inicio", icono: I.inicio },
   { href: "/bandeja", texto: "Bandeja", icono: I.bandeja },
+  { href: "/balance", texto: "Balance", icono: I.balance },
   { href: "/puesta-en-marcha", texto: "Puesta en marcha", icono: I.marcha },
   { href: "/ajustes", texto: "Ajustes", icono: I.ajustes },
 ];

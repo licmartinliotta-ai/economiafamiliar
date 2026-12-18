@@ -46,8 +46,8 @@ a:hover { color: var(--azul-oscuro); }
   .inp:focus { outline: 2px solid var(--azul); outline-offset: -1px; }
 
   .seg { display: flex; background: #ededf0; border-radius: 10px; padding: 3px; gap: 2px; }
-  .seg button { flex: 1; min-height: 38px; border: 0; border-radius: 8px; background: transparent; font-weight: 500; font-size: 13px; color: #4a4a4f; cursor: pointer; }
-  .seg button.on { background: #fff; color: var(--texto); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .seg button, .seg .seg-b { display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; text-decoration: none; flex: 1; min-height: 38px; border: 0; border-radius: 8px; background: transparent; font-weight: 500; font-size: 13px; color: #4a4a4f; cursor: pointer; }
+  .seg button.on, .seg .seg-b.on { background: #fff; color: var(--texto); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
   .item { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid transparent; border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.05); cursor: pointer; }
   .item.sel { border-color: var(--azul); }
